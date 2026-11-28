@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatLink 7.0.3 · Windows 客户端下载</title>
+<meta name="description" content="ChatLink Windows 客户端 7.0.3 下载页。安装包、免安装版和编译器，纯静态页面，无需数据库。">
+<style>
+:root{
+  --bg:#05070d;
+  --bg-soft:#0a0f1a;
+  --panel:rgba(15,23,38,.72);
+  --panel-2:rgba(18,28,46,.82);
+  --line:rgba(148,180,220,.16);
+  --line-strong:rgba(148,180,220,.28);
+  --text:#eef4ff;
+  --muted:#8fa5c2;
+  --muted-2:#6f86a4;
+  --cyan:#51e6c1;
+  --blue:#5aa7ff;
+  --violet:#9b8cff;
+  --shadow:0 24px 80px rgba(0,0,0,.45);
+  --radius:18px;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(900px 560px at 74% 4%,rgba(90,167,255,.16),transparent 62%),
+    radial-gradient(760px 520px at 18% 34%,rgba(81,230,193,.12),transparent 64%),
+    radial-gradient(700px 500px at 88% 80%,rgba(155,140,255,.09),transparent 66%),
+    linear-gradient(180deg,#05070d 0%,#070b13 50%,#05070d 100%);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(148,180,220,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,180,220,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.72),transparent 78%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(18px);
+  background:rgba(5,7,13,.72);
+  border-bottom:1px solid rgba(148,180,220,.10);
+}
+.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+.brand-mark{
+  width:35px;height:35px;border-radius:11px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(81,230,193,.18),rgba(90,167,255,.18));
+  border:1px solid rgba(81,230,193,.35);
+  box-shadow:0 0 22px rgba(81,230,193,.15);
+}
+.brand-mark svg{width:19px;height:19px}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(81,230,193,.38);
+  background:rgba(81,230,193,.08);
+  color:#c9fff1;font-weight:700;font-size:13px;
+}
+.nav-cta:hover{background:rgba(81,230,193,.14)}
+
+/* ---------- hero ---------- */
+.hero{padding:78px 0 54px}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(90,167,255,.28);
+  background:rgba(90,167,255,.07);
+  color:#bcd7ff;font-size:12px;font-weight:700;letter-spacing:1.4px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{
+  margin:24px 0 18px;
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.06;
+  letter-spacing:-2.8px;
+  font-weight:900;
+}
+h1 span{
+  background:linear-gradient(92deg,#dffdf5 0%,var(--cyan) 36%,var(--blue) 72%,#c3b9ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy p{max-width:560px;margin:0 0 30px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 22px;border-radius:13px;
+  border:1px solid transparent;font-weight:800;font-size:15px;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:linear-gradient(135deg,#57f0cd,#62b5ff);
+  color:#041015;
+  box-shadow:0 14px 36px rgba(81,230,193,.20);
+}
+.btn-primary:hover{box-shadow:0 18px 44px rgba(81,230,193,.30)}
+.btn-ghost{
+  background:rgba(18,28,46,.72);
+  border-color:var(--line-strong);
+  color:var(--text);
+}
+.btn-ghost:hover{background:rgba(28,42,66,.8)}
+.btn span{font-size:12px;font-weight:600;opacity:.72}
+.btn svg{width:18px;height:18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;color:var(--muted-2);font-size:13px}
+.meta .pill{display:inline-flex;align-items:center;gap:7px}
+.meta .pill i{width:5px;height:5px;border-radius:50%;background:var(--cyan);opacity:.8}
+
+/* ---------- hero art ---------- */
+.hero-art{position:relative;min-height:420px;display:grid;place-items:center}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
+.orb-a{width:320px;height:320px;right:6%;top:3%;background:radial-gradient(circle,rgba(90,167,255,.30),transparent 68%);animation:drift 9s ease-in-out infinite}
+.orb-b{width:220px;height:220px;left:2%;bottom:2%;background:radial-gradient(circle,rgba(81,230,193,.25),transparent 68%);animation:drift 11s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,-18px,0)}}
+.mock{
+  position:relative;width:min(100%,470px);
+  border-radius:24px;border:1px solid rgba(148,180,220,.22);
+  background:linear-gradient(180deg,rgba(17,27,45,.92),rgba(8,13,24,.92));
+  box-shadow:var(--shadow);
+  overflow:hidden;transform:rotate(-1.4deg);
+}
+.mock::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.08),transparent 32%);
+}
+.mock-bar{
+  height:50px;display:flex;align-items:center;gap:8px;padding:0 18px;
+  border-bottom:1px solid rgba(148,180,220,.12);
+  color:#a9bfdc;font-size:12px;
+}
+.mock-bar .lights{display:flex;gap:6px;margin-right:8px}
+.mock-bar .lights i{width:8px;height:8px;border-radius:50%;background:#3d5474}
+.mock-bar .lights i:nth-child(1){background:#ff7b8a}.mock-bar .lights i:nth-child(2){background:#ffd36e}.mock-bar .lights i:nth-child(3){background:#64e6b9}
+.mock-bar .online{margin-left:auto;display:flex;align-items:center;gap:6px;color:#8ff3d6}
+.mock-bar .online::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.mock-body{padding:24px 22px 26px}
+.mock-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mock-title b{font-size:14px;letter-spacing:.3px}
+.mock-title span{font-size:11px;color:var(--muted-2);border:1px solid var(--line);padding:4px 8px;border-radius:7px}
+.msg{display:flex;gap:10px;margin:12px 0;align-items:flex-end}
+.msg .avatar{width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#5aa7ff,#9b8cff);flex:0 0 auto;box-shadow:0 0 18px rgba(90,167,255,.22)}
+.msg .bubble{max-width:78%;padding:10px 13px;border-radius:12px;background:rgba(90,167,255,.11);border:1px solid rgba(90,167,255,.16);font-size:13px;color:#d8e7ff}
+.msg .time{font-size:10px;color:#617a9c;margin:0 2px 4px}
+.msg.right{justify-content:flex-end}
+.msg.right .bubble{background:rgba(81,230,193,.10);border-color:rgba(81,230,193,.18);color:#d6fff3}
+.msg.right .avatar{background:linear-gradient(145deg,#51e6c1,#5aa7ff)}
+.mock-input{
+  margin-top:20px;display:flex;align-items:center;gap:10px;
+  border:1px solid rgba(148,180,220,.16);background:rgba(5,7,13,.55);
+  border-radius:11px;padding:10px 12px;color:#607a9d;font-size:12px;
+}
+.mock-input .send{margin-left:auto;width:28px;height:28px;border-radius:8px;background:rgba(81,230,193,.14);border:1px solid rgba(81,230,193,.25);display:grid;place-items:center;color:#9ff8de}
+
+/* ---------- sections ---------- */
+.section{padding:62px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h2{margin:8px 0 0;font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-1.2px}
+.section-head p{margin:0;max-width:440px;color:var(--muted);font-size:14px;text-align:right}
+
+/* ---------- download cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  position:relative;padding:24px;border-radius:var(--radius);
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,28,46,.72),rgba(9,14,25,.72));
+  overflow:hidden;transition:border-color .2s ease,transform .2s ease,background .2s ease;
+}
+.card:hover{border-color:rgba(81,230,193,.34);transform:translateY(-3px);background:linear-gradient(180deg,rgba(23,36,58,.8),rgba(10,16,28,.8))}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.icon-box{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(90,167,255,.10);border:1px solid rgba(90,167,255,.20);
+}
+.icon-box.green{background:rgba(81,230,193,.10);border-color:rgba(81,230,193,.20)}
+.icon-box.violet{background:rgba(155,140,255,.10);border-color:rgba(155,140,255,.20)}
+.icon-box svg{width:22px;height:22px}
+.tag{font-size:11px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.card h3{margin:18px 0 6px;font-size:18px;letter-spacing:-.2px}
+.card p{margin:0;color:var(--muted);font-size:13px;min-height:44px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(148,180,220,.10)}
+.file-size{font-size:12px;color:var(--muted-2);font-family:var(--mono)}
+.card-link{display:inline-flex;align-items:center;gap:6px;color:#bff7e8;font-size:13px;font-weight:800}
+.card-link:hover{color:#fff}
+.card-link svg{width:15px;height:15px}
+.card.featured{border-color:rgba(81,230,193,.30);background:linear-gradient(180deg,rgba(24,40,50,.82),rgba(9,16,25,.82))}
+.card.featured::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 180px at 50% 0%,rgba(81,230,193,.10),transparent 70%)}
+
+/* ---------- checksum ---------- */
+.check-panel{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:rgba(8,13,24,.68);overflow:hidden;
+}
+.check-row{display:grid;grid-template-columns:1.1fr .7fr 2.2fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(148,180,220,.08)}
+.check-row:last-child{border-bottom:0}
+.check-row .name{font-size:13px;font-weight:700}
+.check-row .size{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.check-row .hash{font-size:11px;color:#95b4d9;font-family:var(--mono);word-break:break-all;line-height:1.5}
+.copy-btn{
+  border:1px solid rgba(81,230,193,.20);background:rgba(81,230,193,.08);
+  color:#a5f8e0;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;
+}
+.copy-btn:hover{background:rgba(81,230,193,.15)}
+.copy-btn.copied{background:rgba(81,230,193,.22);color:#fff}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+.step{padding:22px;border-radius:14px;border:1px solid var(--line);background:rgba(12,18,31,.62)}
+.step .num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(90,167,255,.12);border:1px solid rgba(90,167,255,.26);color:#bcd7ff;font-size:12px;font-weight:900}
+.step h3{margin:14px 0 7px;font-size:15px}
+.step p{margin:0;color:var(--muted);font-size:13px}
+
+/* ---------- notes / faq ---------- */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.note{
+  padding:24px;border-radius:var(--radius);border:1px solid rgba(255,211,110,.18);
+  background:linear-gradient(180deg,rgba(255,211,110,.06),rgba(12,18,31,.5));
+}
+.note h3{margin:0 0 10px;font-size:16px;color:#ffe6a1}
+.note p{margin:0;color:#c4b58d;font-size:13px}
+.note code{color:#ffe6a1;background:rgba(255,211,110,.08);border:1px solid rgba(255,211,110,.16);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:12px}
+.faq{display:flex;flex-direction:column;gap:10px}
+details{border:1px solid var(--line);border-radius:13px;background:rgba(10,16,28,.62);padding:0 18px}
+details[open]{border-color:rgba(81,230,193,.24)}
+summary{list-style:none;cursor:pointer;padding:15px 0;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:18px;font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 15px;color:var(--muted);font-size:13px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid rgba(148,180,220,.10);padding:28px 0 40px;margin-top:28px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted-2);font-size:12px}
+.footer-inner .left{display:flex;align-items:center;gap:10px}
+.footer-inner .left b{color:#c9d9ee}
+.footer-inner .sep{width:1px;height:12px;background:rgba(148,180,220,.2)}
+.footer-inner .right{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+  opacity:0;pointer-events:none;z-index:50;
+  padding:10px 16px;border-radius:10px;
+  background:rgba(10,20,30,.92);border:1px solid rgba(81,230,193,.30);
+  color:#c9fff1;font-size:13px;font-weight:700;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-grid > *{min-width:0}
+  .hero{padding-top:52px}
+  .hero-copy{order:1}
+  .hero-art{min-height:320px;order:2;overflow:hidden}
+  .mock{transform:none;width:min(100%,440px);max-width:100%}
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .section-head p{text-align:left}
+  .check-row{grid-template-columns:1fr auto;gap:8px}
+  .check-row .size{grid-column:1}
+  .check-row .hash{grid-column:1/-1}
+  .check-row .copy-btn{grid-column:2;grid-row:1}
+}
+@media (max-width:680px){
+  .wrap{width:calc(100% - 28px);margin:0 auto}
+  .nav-inner{height:62px;gap:10px}
+  .nav-links{display:none}
+  .brand{font-size:14px;gap:8px;flex-shrink:0}
+  .brand-mark{width:31px;height:31px;border-radius:9px}
+  .nav-cta{padding:7px 10px;font-size:11px;gap:5px;flex-shrink:0}
+  h1{font-size:clamp(36px,12vw,56px);letter-spacing:-1.6px}
+  .hero-copy p{font-size:15px;max-width:100%}
+  .btn{min-height:48px;padding:0 16px;font-size:14px}
+  .hero-actions .btn{flex:1 1 100%}
+  .cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-art{min-height:280px;margin-top:8px}
+  .mock-body{padding:18px}
+  .msg .bubble{font-size:12px;min-width:0}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="ChatLink 首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9H9l-4 3v-12Z" stroke="#51e6c1" stroke-width="1.6"/><path d="M8.5 10.5h7M8.5 13h4.5" stroke="#5aa7ff" stroke-width="1.6"/></svg></span>
+        <span>ChatLink</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#download">下载</a>
+        <a href="#checksum">校验</a>
+        <a href="#install">安装</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="nav-cta" href="downloads/ChatAppSetup_7.0.3.exe" download>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.7"/></svg>
+        下载 7.0.3
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== 首屏 ===== -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span>WINDOWS CLIENT · 7.0.3</span>
+          <h1>聊天，不必<br><span>绕远路。</span></h1>
+          <p>聊天、群组、私聊、私有部署，一个客户端全搞定。这个下载页是纯静态的，不依赖数据库，也不会因为后端接口挂掉而跟着打不开。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="downloads/ChatAppSetup_7.0.3.exe" download>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8"/></svg>
+              下载安装包 <span>486 KB</span>
+            </a>
+            <a class="btn btn-ghost" href="downloads/ChatApp_7.0.3_windows.zip" download>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5v-9Z" stroke="currentColor" stroke-width="1.5"/><path d="M4 7.5 12 11l8-3.5M12 11v9" stroke="currentColor" stroke-width="1.5"/></svg>
+              免安装版 <span>193 KB</span>
+            </a>
+          </div>
+          <div class="meta">
+            <span class="pill"><i></i>Windows 10 / 11 x64</span>
+            <span class="pill"><i></i>无需数据库</span>
+            <span class="pill"><i></i>纯静态托管</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-a"></div>
+          <div class="orb orb-b"></div>
+          <div class="mock">
+            <div class="mock-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span>ChatLink</span>
+              <span class="online">在线</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-title"><b>项目讨论组</b><span>3 人在线</span></div>
+              <div class="msg">
+                <span class="avatar"></span>
+                <span class="bubble">下载页已经搬到静态托管了，后端挂了也能打开。</span>
+                <span class="time">10:24</span>
+              </div>
+              <div class="msg right">
+                <span class="time">10:25</span>
+                <span class="bubble">好，安装包和校验值都放上去了吗？</span>
+                <span class="avatar"></span>
+              </div>
+              <div class="msg">
+                <span class="avatar"></span>
+                <span class="bubble">放好了，SHA-256 可以直接复制核对。</span>
+                <span class="time">10:26</span>
+              </div>
+              <div class="mock-input"><span>输入消息…</span><span class="send"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="m4 12 16-7-5 16-3.5-6.5L4 12Z" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 下载 ===== -->
+    <section class="section" id="download">
+      <div class="section-head">
+        <div>
+          <span class="kicker">DOWNLOAD</span>
+          <h2>选一个版本，直接下。</h2>
+        </div>
+        <p>安装包适合普通用户；免安装版解压就能用；编译器是给需要本地写代码的人准备的。</p>
+      </div>
+      <div class="cards">
+        <article class="card featured">
+          <div class="card-top">
+            <span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="#51e6c1" stroke-width="1.7"/></svg></span>
+            <span class="tag">推荐</span>
+          </div>
+          <h3>Windows 安装包</h3>
+          <p>带安装引导、桌面快捷方式、更新和卸载入口，适合直接发给普通用户。</p>
+          <div class="card-foot">
+            <span class="file-size">EXE · 486 KB</span>
+            <a class="card-link" href="downloads/ChatAppSetup_7.0.3.exe" download>下载 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5v-9Z" stroke="#5aa7ff" stroke-width="1.5"/><path d="M4 7.5 12 11l8-3.5M12 11v9" stroke="#5aa7ff" stroke-width="1.5"/></svg></span>
+            <span class="tag">绿色版</span>
+          </div>
+          <h3>免安装压缩包</h3>
+          <p>解压后直接运行，不写安装目录，适合放 U 盘或临时测试。</p>
+          <div class="card-foot">
+            <span class="file-size">ZIP · 193 KB</span>
+            <a class="card-link" href="downloads/ChatApp_7.0.3_windows.zip" download>下载 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="icon-box violet"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14" stroke="#9b8cff" stroke-width="1.7"/></svg></span>
+            <span class="tag">可选</span>
+          </div>
+          <h3>独立编译器</h3>
+          <p>给需要本地编辑、执行代码的人使用；和客户端分开安装，互不影响。</p>
+          <div class="card-foot">
+            <span class="file-size">EXE · 126 KB</span>
+            <a class="card-link" href="downloads/ChatCompilerSetup.exe" download>下载 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 校验 ===== -->
+    <section class="section" id="checksum">
+      <div class="section-head">
+        <div>
+          <span class="kicker">VERIFY</span>
+          <h2>下载完，先核对。</h2>
+        </div>
+        <p>如果哈希对不上，说明文件在传输中被改过或没下完整，不要运行，重新下载。</p>
+      </div>
+      <div class="check-panel">
+        <div class="check-row">
+          <span class="name">ChatAppSetup_7.0.3.exe</span>
+          <span class="size">486,400 B</span>
+          <span class="hash">01acf99484b3d22f45cb15263a190d24e663f495f5811950e96a2de9c7493f96</span>
+          <button class="copy-btn" data-copy="01acf99484b3d22f45cb15263a190d24e663f495f5811950e96a2de9c7493f96">复制</button>
+        </div>
+        <div class="check-row">
+          <span class="name">ChatApp_7.0.3_windows.zip</span>
+          <span class="size">197,945 B</span>
+          <span class="hash">e4b3426cbd87338af51c222ff6084887e7b700fdd4938469b4d3eef7be2a8a1f</span>
+          <button class="copy-btn" data-copy="e4b3426cbd87338af51c222ff6084887e7b700fdd4938469b4d3eef7be2a8a1f">复制</button>
+        </div>
+        <div class="check-row">
+          <span class="name">ChatCompilerSetup.exe</span>
+          <span class="size">129,024 B</span>
+          <span class="hash">e2f431786fa2e3b44f92c9964297bb6c58dbe6d97885035495be8a4182f45e37</span>
+          <button class="copy-btn" data-copy="e2f431786fa2e3b44f92c9964297bb6c58dbe6d97885035495be8a4182f45e37">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 安装 ===== -->
+    <section class="section" id="install">
+      <div class="section-head">
+        <div>
+          <span class="kicker">SETUP</span>
+          <h2>四步，装完就能用。</h2>
+        </div>
+        <p>不需要配置数据库，不需要改 PHP；下载、运行、登录就行。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>下载</h3><p>点上面的安装包按钮，保存到桌面或下载目录。</p></div>
+        <div class="step"><span class="num">02</span><h3>运行</h3><p>双击 EXE。如果系统弹出 SmartScreen，点“更多信息 → 仍要运行”。</p></div>
+        <div class="step"><span class="num">03</span><h3>登录</h3><p>打开客户端，输入账号密码；首次使用按页面提示完成初始化。</p></div>
+        <div class="step"><span class="num">04</span><h3>更新</h3><p>后续直接在客户端内检查更新，不用回到这个页面重新下载。</p></div>
+      </div>
+      <div class="split" style="margin-top:16px">
+        <div class="note">
+          <h3>Windows 提示“未知发布者”？</h3>
+          <p>当前安装包没有购买代码签名证书，Windows 可能弹 SmartScreen。确认文件哈希与上方一致后，点 <code>更多信息</code> → <code>仍要运行</code> 即可。若哈希不一致，不要运行。</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>这个页面需要 PHP 或数据库吗？</summary>
+            <p>不需要。它是纯静态 HTML/CSS/JS，下载文件直接放在 <code>downloads/</code> 目录。只有改文字、换安装包、改下载链接时才需要编辑代码。</p>
+          </details>
+          <details>
+            <summary>为什么不做成 PHP 下载页？</summary>
+            <p>PHP 需要动态主机和运行时，和“纯静态、24 小时在线、无数据库”的目标冲突。静态页由 CDN/静态托管直接发文件，反而更稳。</p>
+          </details>
+          <details>
+            <summary>旧版本还能用吗？</summary>
+            <p>服务端有客户端版本门禁，旧版本会被拒绝连接。请使用本页的 7.0.3 安装包。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 更新说明 ===== -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div>
+          <span class="kicker">RELEASE NOTES</span>
+          <h2>7.0.3 改了什么。</h2>
+        </div>
+        <p>这一版主要补客户端版本门禁、隐私边界和旧安装包清理。</p>
+      </div>
+      <div class="split">
+        <div class="card" style="padding:26px">
+          <h3 style="margin-top:0">更新内容</h3>
+          <p style="min-height:0;color:#b9cbe2">服务端强制最新客户端版本，旧客户端会被 426 拒绝；<code>sync_full</code> 不再回传密码哈希、手机号和备注；主站清理了 7.0.1–7.1.5 的旧安装包，只保留 7.0.3 及更新入口。</p>
+          <div class="card-foot" style="margin-top:22px">
+            <span class="file-size">2026-11-27</span>
+            <span class="tag">稳定版</span>
+          </div>
+        </div>
+        <div class="card" style="padding:26px">
+          <h3 style="margin-top:0">系统要求</h3>
+          <p style="min-height:0;color:#b9cbe2">Windows 10 / 11 x64；建议 4 GB 以上内存；安装包约 486 KB，安装后占用约 30–60 MB。首次安装建议使用管理员权限。</p>
+          <div class="card-foot" style="margin-top:22px">
+            <span class="file-size">x64 · Windows</span>
+            <span class="tag">无需运行库</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="left">
+        <b>ChatLink</b><span class="sep"></span><span>静态下载页 · 7.0.3</span><span class="sep"></span><span>无数据库 · 无 PHP</span>
+      </div>
+      <div class="right">
+        <span>本页可直接托管在 GitHub Pages</span>
+        <span>© <span id="year">2026</span> ChatLink</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var timer = null;
+
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      var done = function(){
+        btn.classList.add('copied');
+        var old = btn.textContent;
+        btn.textContent = '已复制';
+        showToast('SHA-256 已复制');
+        setTimeout(function(){ btn.classList.remove('copied'); btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          if (fallbackCopy(text)) done(); else showToast('复制失败，请手动选择');
+        });
+      } else {
+        if (fallbackCopy(text)) done(); else showToast('复制失败，请手动选择');
+      }
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
